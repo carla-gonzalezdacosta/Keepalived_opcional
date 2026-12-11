@@ -26,10 +26,11 @@ Además, he adaptado el script de los servidores web para que reconozcan la IP r
 ## 2. Direccionamiento
 Lo primero que hay que hacer es decidir que IPs nueva voy ha utilizar pero siguiendo la red de la práctica 2, en este caso es 192.168.100.0/24, 
 por lo tanto las IPs seleccionas son:
-- IP_BALANCEADOR2=192.168.100.15
-- IP_VIP=192.168.100.100
-La primera es la IP real del segundo balanceador; la segunda es la IP flotante que se pasan los dos balanceadores.
-Y esto lo añado al fichero .env y env.example
+| Elemento | Dirección IP | Función |
+|----------|--------------|---------|
+| balanceadorCarla | 192.168.100.10 | Balanceador principal (MASTER) |
+| balanceador2Carla | 192.168.100.15 | Balanceador de reserva (BACKUP) |
+| IP flotante | 192.168.100.100 | Dirección compartida por los dos balanceadores (IP Flotante) |
 
 ![Edición de .env con nuevas IPs](images_opcional/nuevas_ips.png)
 
