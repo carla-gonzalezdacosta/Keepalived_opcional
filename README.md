@@ -4,7 +4,7 @@
 
 ## ÍNDICE:
 1. Introducción
-2. Seleccionar IPs
+2. Direccionamiento
 3. Modificación del script servidor_web.sh
 4. Crear script keepalived.sh
 5. Actualizar el Vagrantfile
@@ -17,9 +17,13 @@
 
 
 ## 1. Introducción
+En la práctica anterior monté un WordPress en una arquitectura de cuatro capas con alta disponibilidad: dos servidores web, un servidor NFS con PHP-FPM, un clúster MariaDB Galera de tres nodos con HAProxy y un balanceador Nginx delante de todo. Aun así, la infraestructura tenía un punto débil: **el balanceador web era único**, de modo que, si se apagaba, nadie podía acceder a la web aunque el resto de las máquinas siguiera funcionando.
 
+En esta segunda práctica soluciono ese problema duplicando el balanceador. Añado una novena máquina, `balanceador2Carla` (192.168.100.15), con la misma configuración de Nginx que el primero, y utilizo **Keepalived** para que los dos compartan una **IP flotante**, la 192.168.100.100. Si el principal falla, siempre habrá el segundo balanceador que lo respalde, por lo que los servidores web seguirá recibiendo peticiones. 
 
-## 2. Seleccionar IPs
+Además, he adaptado el script de los servidores web para que reconozcan la IP real del visitante venga por el balanceador que venga.
+
+## 2. Direccionamiento
 Lo primero que hay que hacer es decidir que IPs nueva voy ha utilizar pero siguiendo la red de la práctica 2, en este caso es 192.168.100.0/24, 
 por lo tanto las IPs seleccionas son:
 - IP_BALANCEADOR2=192.168.100.15
