@@ -107,7 +107,7 @@ Con la configuración por defecto de Keepalived, el principal recupera la IP en 
 
 ## 11. Screncash
 Adjunto el enlace del vídeo de las comprobaciones de esta práctica:
-[screencashh keepalived]()
+[screencashh keepalived](https://drive.google.com/file/d/1wazQ3W7bun32HpNGxqtKnf9vp8O6kFcX/view?usp=sharing)
 
 
 
